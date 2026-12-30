@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="王小明的虛構數位產品設計師作品集。人物、經歷與作品均為創作。">
+  <meta name="color-scheme" content="dark light">
+  <title>王小明｜虛構設計師作品集</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%23173c40'/%3E%3Cpath d='M12 33 24 11l12 22h-7l-5-10-5 10z' fill='%238be3cd'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101b20;
+      --surface: #17262c;
+      --surface-2: #1c3035;
+      --text: #eef6f3;
+      --muted: #a7bcb9;
+      --line: #31474a;
+      --accent: #8be3cd;
+      --on-accent: #102d29;
+      --shadow: 0 16px 44px #0003;
+    }
+    body.light {
+      color-scheme: light;
+      --bg: #f4f8f5;
+      --surface: #fff;
+      --surface-2: #e6f1eb;
+      --text: #172c2a;
+      --muted: #4c6560;
+      --line: #c8d9d2;
+      --accent: #006d5b;
+      --on-accent: #fff;
+      --shadow: 0 16px 44px #1b453014;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+      letter-spacing: .025em;
+    }
+    a { color: var(--accent); }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    [hidden], body:not(.en) [data-lang="en"], body.en [data-lang="zh"] { display: none !important; }
+    .wrap { width: min(1080px, calc(100% - 48px)); margin-inline: auto; }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+    }
+    .toolbar-inner { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; }
+    .brand-mark {
+      width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 12px;
+      display: grid; place-items: center; color: var(--accent); background: var(--surface);
+    }
+    .controls, .language, .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .control, .language button, .button {
+      border: 1px solid var(--line); background: var(--surface); color: var(--text);
+      border-radius: 10px; padding: 8px 13px; text-decoration: none; font-weight: 600;
+    }
+    .control:hover, .language button:hover, .button:hover { border-color: var(--accent); }
+    .language { gap: 0; padding: 2px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    .language button { border: 0; background: transparent; padding: 5px 10px; border-radius: 9px; color: var(--muted); }
+    .language button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+    .hero {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--line);
+      background: radial-gradient(ellipse at 85% 30%, var(--surface-2), transparent 55%);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr .85fr; gap: clamp(28px, 6vw, 80px); align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); font-size: .85rem; font-weight: 700; }
+    .eyebrow::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.2rem); line-height: 1.15; letter-spacing: -.045em; margin: 14px 0 10px; }
+    .role { font-size: clamp(1.1rem, 2.5vw, 1.5rem); font-weight: 600; color: var(--accent); }
+    .intro { margin: 18px 0 25px; max-width: 590px; color: var(--muted); }
+    .button { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; padding: 9px 20px; }
+    .button.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    .portrait {
+      margin: 0; border: 1px solid var(--line); border-radius: 28px;
+      background: var(--surface); overflow: hidden; box-shadow: var(--shadow);
+    }
+    .portrait svg { display: block; width: 100%; height: auto; }
+    .portrait figcaption { padding: 9px 16px; color: var(--muted); font-size: .8rem; text-align: center; }
+    main section { padding: 42px 0; border-bottom: 1px solid var(--line); }
+    .section-heading { display: flex; align-items: baseline; gap: 13px; margin-bottom: 20px; }
+    .section-number { font-size: .85rem; color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; }
+    h2 { font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.3; letter-spacing: -.025em; }
+    h3 { font-size: 1.12rem; line-height: 1.5; }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; }
+    .tag { padding: 5px 14px; border: 1px solid var(--line); border-radius: 100px; background: var(--surface); color: var(--muted); font-size: .92rem; }
+    .timeline { display: grid; gap: 22px; }
+    .entry { position: relative; padding: 0 0 0 22px; border-left: 2px solid var(--line); }
+    .entry::before { content: ""; position: absolute; left: -6px; top: 9px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+    .meta { color: var(--muted); font-size: .88rem; }
+    .organization { color: var(--accent); font-weight: 600; font-size: .95rem; }
+    .entry p { color: var(--muted); margin-top: 4px; }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+    .card .meta { margin: 6px 0 9px; }
+    .card p { color: var(--muted); font-size: .95rem; }
+    .project-mark { height: 8px; width: 36px; border-radius: 8px; background: var(--accent); margin-bottom: 14px; }
+    .footer { padding: 25px 0 34px; color: var(--muted); font-size: .85rem; }
+    dialog {
+      width: min(440px, calc(100% - 32px)); max-height: calc(100% - 32px);
+      border: 1px solid var(--line); border-radius: 20px; padding: 24px;
+      background: var(--surface); color: var(--text); box-shadow: var(--shadow);
+    }
+    dialog::backdrop { background: #0009; }
+    .dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+    dialog p { color: var(--muted); margin-bottom: 12px; }
+    @media (max-width: 760px) {
+      .hero { padding: 38px 0; }
+      .hero-grid { grid-template-columns: 1fr; gap: 24px; }
+      .portrait { width: min(290px, 100%); }
+      .cards { grid-template-columns: 1fr; }
+      main section { padding: 30px 0; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: calc(100% - 28px); }
+      .toolbar-inner { min-height: 60px; }
+      .brand-name { display: none; }
+      .control { padding: 6px 9px; font-size: .85rem; }
+      .language button { padding: 4px 7px; font-size: .85rem; }
+      .controls { gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+    @media print {
+      :root, body.light {
+        color-scheme: light; --bg: #fff; --surface: #fff; --surface-2: #fff;
+        --text: #111; --muted: #333; --line: #ccc; --accent: #16594d;
+      }
+      .toolbar, .actions, dialog { display: none !important; }
+      .wrap { width: 100%; }
+      .hero { background: none; padding: 0 0 12px; }
+      .hero-grid { grid-template-columns: 1fr 110px; gap: 16px; }
+      .portrait { width: 110px; box-shadow: none; border-radius: 12px; }
+      .portrait figcaption { display: none; }
+      h1 { font-size: 30pt; margin: 4px 0; }
+      .intro { margin: 6px 0; }
+      main section { padding: 12px 0; }
+      .section-heading { margin-bottom: 8px; }
+      .cards { grid-template-columns: repeat(3, 1fr); }
+      .card, .entry { break-inside: avoid; }
+      .card { padding: 10px; }
+      .footer { padding: 10px 0; }
+      @page { size: A4; margin: 14mm; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="toolbar" aria-label="工具列">
+    <div class="wrap toolbar-inner">
+      <a class="brand" href="#top" aria-label="回到頁首">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M2 19 12 3l10 16h-6l-4-7-4 7z"/></svg>
+        </span>
+        <span class="brand-name" data-lang="zh">設計師作品集</span>
+        <span class="brand-name" data-lang="en">Design portfolio</span>
+      </a>
+      <div class="controls">
+        <div class="language" role="group" aria-label="語言 / Language">
+          <button id="zh" type="button" aria-pressed="true">中文</button>
+          <button id="en" type="button" aria-pressed="false">EN</button>
+        </div>
+        <button class="control" id="theme" type="button">
+          <span data-lang="zh">淺色</span><span data-lang="en">Light</span>
+        </button>
+        <button class="control" id="print" type="button">
+          <span data-lang="zh">列印履歷</span><span data-lang="en">Print CV</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <header class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><span data-lang="zh">虛構人物作品集</span><span data-lang="en">Fictional portfolio</span></div>
+        <h1><span data-lang="zh">王小明</span><span data-lang="en">Xiaoming Wang</span></h1>
+        <div class="role"><span data-lang="zh">數位產品設計師</span><span data-lang="en">Digital Product Designer</span></div>
+        <p class="intro">
+          <span data-lang="zh">專注於易用、清晰的數位體驗，從使用者研究、資訊架構到介面設計，將需求整理為可操作的產品原型。</span>
+          <span data-lang="en">I design clear, accessible digital experiences, turning research and information architecture into interactive product prototypes.</span>
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#projects"><span data-lang="zh">查看作品</span><span data-lang="en">View projects</span></a>
+          <button class="button" id="contact-open" type="button"><span data-lang="zh">聯絡資訊</span><span data-lang="en">Contact</span></button>
+        </div>
+      </div>
+      <figure class="portrait">
+        <svg viewBox="0 0 360 340" role="img" aria-label="原創虛構男性人物插畫 / Original fictional male character illustration" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="back" x2="1" y2="1"><stop stop-color="#315f65"/><stop offset="1" stop-color="#142f3d"/></linearGradient>
+            <linearGradient id="skin" x2=".85" y2="1"><stop stop-color="#f7c8a7"/><stop offset="1" stop-color="#ce8f78"/></linearGradient>
+            <linearGradient id="coat" x2="1" y2="1"><stop stop-color="#436c70"/><stop offset="1" stop-color="#213c48"/></linearGradient>
+          </defs>
+          <rect width="360" height="340" fill="url(#back)"/>
+          <circle cx="180" cy="138" r="103" fill="#7bc6b3" opacity=".23"/>
+          <g fill="none" stroke="#a0ddcc" opacity=".18">
+            <circle cx="180" cy="138" r="121"/><circle cx="180" cy="138" r="139"/>
+            <path d="M0 256 360 48M0 285 360 77M0 314 360 106"/>
+          </g>
+          <path d="M112 158c-8-23-10-45-4-65 8-29 34-46 73-46 45 0 72 28 73 68l-8 46z" fill="#26343b"/>
+          <path d="M30 340c5-44 30-73 82-87l38-12h60l38 12c51 14 77 43 82 87z" fill="url(#coat)"/>
+          <path d="M151 209h58l7 48-35 24-36-24z" fill="url(#skin)"/>
+          <path d="M145 251 180 276l35-25 13 89h-95z" fill="#d6e8d8"/>
+          <path d="m139 249 41 28-22 63h-41l9-45-15-15zM220 249l-40 28 22 63h41l-9-45 15-15z" fill="#365760"/>
+          <path d="M126 140c-12-9-22 0-17 16 3 12 11 19 22 19m103-35c12-9 22 0 17 16-3 12-11 19-22 19" fill="#da9d83"/>
+          <path d="M122 126c0-38 23-61 58-61s59 23 59 61l-4 46-9 30-24 24h-43l-26-22-9-32z" fill="url(#skin)"/>
+          <path d="M116 143c-10-27-6-62 14-81 14-14 36-22 60-20 37 2 63 23 63 59l-10 42-8-14-4-30c-22 2-42-2-58-12-10 15-27 25-47 29l-4 28z" fill="#27343b"/>
+          <path d="M131 91c13-22 34-34 58-35m-16 25c14-15 32-21 49-17" fill="none" stroke="#405056" stroke-width="4" stroke-linecap="round"/>
+          <g fill="none" stroke="#704b45" stroke-linecap="round">
+            <path d="M139 143q12-7 25-1m33 0q13-6 25 1" stroke-width="3"/>
+            <path d="M146 153q8-4 16 0m38 0q8-4 16 0" stroke-width="2.5"/>
+            <path d="M180 155l-5 22 8 2m-19 17q16 9 32 0" stroke-width="2.5"/>
+          </g>
+          <g fill="#39484a"><ellipse cx="154" cy="154" rx="3" ry="4"/><ellipse cx="208" cy="154" rx="3" ry="4"/></g>
+          <g fill="none" stroke="#536266" stroke-width="3">
+            <rect x="136" y="144" width="32" height="23" rx="8"/>
+            <rect x="193" y="144" width="32" height="23" rx="8"/>
+            <path d="M168 150q12-7 25 0m-57-1-13-5m102 5 13-5"/>
+          </g>
+          <path d="M78 321q4-23 17-40m187 40q-4-23-17-40" fill="none" stroke="#739395" stroke-width="3" opacity=".6"/>
+        </svg>
+        <figcaption><span data-lang="zh">原創虛構人物插畫</span><span data-lang="en">Original fictional illustration</span></figcaption>
+      </figure>
+    </div>
+  </header>
+  <main class="wrap">
+    <section aria-labelledby="skills-title">
+      <div class="section-heading"><span class="section-number">01</span><h2 id="skills-title"><span data-lang="zh">專長</span><span data-lang="en">Skills</span></h2></div>
+      <div class="tags">
+        <span class="tag"><span data-lang="zh">使用者研究</span><span data-lang="en">User research</span></span>
+        <span class="tag"><span data-lang="zh">資訊架構</span><span data-lang="en">Information architecture</span></span>
+        <span class="tag"><span data-lang="zh">介面設計</span><span data-lang="en">Interface design</span></span>
+        <span class="tag"><span data-lang="zh">互動原型</span><span data-lang="en">Prototyping</span></span>
+        <span class="tag"><span data-lang="zh">無障礙設計</span><span data-lang="en">Accessibility</span></span>
+        <span class="tag"><span data-lang="zh">設計系統</span><span data-lang="en">Design systems</span></span>
+      </div>
+    </section>
+    <section aria-labelledby="experience-title">
+      <div class="section-heading"><span class="section-number">02</span><h2 id="experience-title"><span data-lang="zh">工作經歷</span><span data-lang="en">Experience</span></h2></div>
+      <div class="timeline">
+        <article class="entry">
+          <div class="meta"><span data-lang="zh">2023 年至今</span><span data-lang="en">2023 – present</span></div>
+          <h3><span data-lang="zh">數位產品設計師</span><span data-lang="en">Digital Product Designer</span></h3>
+          <div class="organization"><span data-lang="zh">霧序設計室</span><span data-lang="en">Mistorder Studio</span></div>
+          <p><span data-lang="zh">設計協作工具的介面與操作流程，建立元件規範並製作互動原型。</span><span data-lang="en">Designed collaboration tools and user flows, documented components, and built interactive prototypes.</span></p>
+        </article>
+        <article class="entry">
+          <div class="meta"><span data-lang="zh">2021 – 2023</span><span data-lang="en">2021 – 2023</span></div>
+          <h3><span data-lang="zh">互動設計師</span><span data-lang="en">Interaction Designer</span></h3>
+          <div class="organization"><span data-lang="zh">星層互動</span><span data-lang="en">Starfold Interaction</span></div>
+          <p><span data-lang="zh">參與展覽導覽介面的研究、線框設計與可用性測試。</span><span data-lang="en">Contributed to research, wireframes, and usability testing for an exhibition guide interface.</span></p>
+        </article>
+      </div>
+    </section>
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="section-heading"><span class="section-number">03</span><h2 id="projects-title"><span data-lang="zh">精選作品</span><span data-lang="en">Selected projects</span></h2></div>
+      <div class="cards">
+        <article class="card">
+          <div class="project-mark"></div>
+          <h3><span data-lang="zh">潮汐筆記</span><span data-lang="en">Tide Notes</span></h3>
+          <div class="meta"><span data-lang="zh">協作工具 · 2024</span><span data-lang="en">Collaboration tool · 2024</span></div>
+          <p><span data-lang="zh">以看板與筆記整合任務追蹤的介面概念。</span><span data-lang="en">An interface concept combining task boards and shared notes.</span></p>
+        </article>
+        <article class="card">
+          <div class="project-mark"></div>
+          <h3><span data-lang="zh">微光導覽</span><span data-lang="en">Glimmer Guide</span></h3>
+          <div class="meta"><span data-lang="zh">展覽導覽 · 2022</span><span data-lang="en">Exhibition guide · 2022</span></div>
+          <p><span data-lang="zh">以清楚的路線提示和展品資訊協助參觀者規劃行程。</span><span data-lang="en">A visitor guide concept with route suggestions and exhibit information.</span></p>
+        </article>
+        <article class="card">
+          <div class="project-mark"></div>
+          <h3><span data-lang="zh">雲格元件庫</span><span data-lang="en">Cloudgrid Library</span></h3>
+          <div class="meta"><span data-lang="zh">設計系統 · 2025</span><span data-lang="en">Design system · 2025</span></div>
+          <p><span data-lang="zh">整理按鈕、表單與導覽元件的狀態和使用規範。</span><span data-lang="en">A component library documenting buttons, forms, and navigation states.</span></p>
+        </article>
+      </div>
+    </section>
+    <section aria-labelledby="education-title">
+      <div class="section-heading"><span class="section-number">04</span><h2 id="education-title"><span data-lang="zh">學歷</span><span data-lang="en">Education</span></h2></div>
+      <article class="entry">
+        <div class="meta">2017 – 2021</div>
+        <h3><span data-lang="zh">視覺傳達設計學士</span><span data-lang="en">Bachelor of Visual Communication Design</span></h3>
+        <div class="organization"><span data-lang="zh">雲岬設計學院</span><span data-lang="en">Cloudcape Institute of Design</span></div>
+      </article>
+    </section>
+    <section aria-labelledby="languages-title">
+      <div class="section-heading"><span class="section-number">05</span><h2 id="languages-title"><span data-lang="zh">語言</span><span data-lang="en">Languages</span></h2></div>
+      <div class="tags">
+        <span class="tag"><span data-lang="zh">中文 · 母語</span><span data-lang="en">Mandarin · Native</span></span>
+        <span class="tag"><span data-lang="zh">英文 · 工作溝通</span><span data-lang="en">English · Professional communication</span></span>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <span data-lang="zh">本網站為虛構作品集。人物、組織、經歷與作品皆為創作，插畫為原創示意。</span>
+      <span data-lang="en">This portfolio is fictional. The character, organizations, experience, and projects are invented. The portrait is an original illustration.</span>
+    </div>
+  </footer>
+  <dialog id="contact" aria-labelledby="contact-title">
+    <div class="dialog-head">
+      <h2 id="contact-title"><span data-lang="zh">聯絡資訊</span><span data-lang="en">Contact</span></h2>
+      <button class="control" id="contact-close" type="button"><span data-lang="zh">關閉</span><span data-lang="en">Close</span></button>
+    </div>
+    <p><span data-lang="zh">此處使用示範信箱，尚未設定實際聯絡方式。</span><span data-lang="en">This is a sample address. No real contact method has been configured.</span></p>
+    <p>hello@example.com</p>
+  </dialog>
+  <script>
+    (function () {
+      function read(key) {
+        try { return localStorage.getItem(key); } catch (error) { return null; }
+      }
+      function save(key, value) {
+        try { localStorage.setItem(key, value); } catch (error) {}
+      }
+      function setLanguage(lang) {
+        var english = lang === "en";
+        document.body.classList.toggle("en", english);
+        document.documentElement.lang = english ? "en" : "zh-Hant";
+        document.getElementById("zh").setAttribute("aria-pressed", String(!english));
+        document.getElementById("en").setAttribute("aria-pressed", String(english));
+        document.title = english ? "Xiaoming Wang | Fictional Design Portfolio" : "王小明｜虛構設計師作品集";
+        save("portfolio-language", english ? "en" : "zh");
+      }
+      function setTheme(light) {
+        document.body.classList.toggle("light", light);
+        var button = document.getElementById("theme");
+        button.innerHTML = light
+          ? '<span data-lang="zh">深色</span><span data-lang="en">Dark</span>'
+          : '<span data-lang="zh">淺色</span><span data-lang="en">Light</span>';
+        save("portfolio-theme", light ? "light" : "dark");
+      }
+      document.getElementById("zh").addEventListener("click", function () { setLanguage("zh"); });
+      document.getElementById("en").addEventListener("click", function () { setLanguage("en"); });
+      document.getElementById("theme").addEventListener("click", function () { setTheme(!document.body.classList.contains("light")); });
+      document.getElementById("print").addEventListener("click", function () { window.print(); });
+      var dialog = document.getElementById("contact");
+      document.getElementById("contact-open").addEventListener("click", function () { dialog.showModal(); });
+      document.getElementById("contact-close").addEventListener("click", function () { dialog.close(); });
+      dialog.addEventListener("click", function (event) { if (event.target === dialog) dialog.close(); });
+      setLanguage(read("portfolio-language") === "en" ? "en" : "zh");
+      setTheme(read("portfolio-theme") === "light");
+    }());
+  </script>
+</body>
+</html>
+
